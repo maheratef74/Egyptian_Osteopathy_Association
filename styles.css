@@ -1,0 +1,535 @@
+:root {
+  --primary: #004a99;
+  --secondary: #00a3d9;
+  --bg-light: #f5f9fd;
+  --text: #1f2933;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px;          /* كان أصغر */
+  line-height: 1.9;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px;          /* كان أصغر */
+  line-height: 1.9;
+}
+/* ---------- Layout ---------- */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.section.light {
+  background: var(--bg-light);
+}
+
+.section-title {
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+.lead {
+  font-size: 18px;
+  max-width: 800px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 100;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+nav a {
+  margin-right: 18px;
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  position: relative;
+  height: 90vh;
+  background: url('chiropractic-osteopathy-patient-education-flexible-spine-model-219574452.webp') center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4); /* خفيف داكن لتوضيح النص */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  text-align: center; 
+ /* color: var(--primary);*/
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-top: 16px;
+}
+
+/* ---------- Cards ---------- */
+.card,
+.feature-card,
+.founder-card {
+  background: var(--white);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover,
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 28px;
+}
+
+.timeline-item {
+  border-right: 4px solid var(--primary);
+  padding: 20px;
+  margin-bottom: 24px;
+  background: var(--bg-light);
+  border-radius: 8px;
+}
+
+/* ---------- Lists ---------- */
+.list {
+  list-style: disc;
+  padding-right: 20px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ---------- Animations ---------- */
+.fade-up,
+.fade-left,
+.fade-right {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s ease;
+}
+
+.fade-left {
+  transform: translateX(40px);
+}
+
+.fade-right {
+  transform: translateX(-40px);
+}
+
+.show {
+  opacity: 1;
+  transform: translate(0);
+}
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.doctor-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+  transition: 0.4s ease;
+}
+
+.doctor-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.doctor-card h3 {
+  margin: 18px 0 6px;
+  color: var(--primary);
+}
+
+.doctor-card span {
+  display: block;
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+.doctor-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.12);
+}
+.logo img {
+  height: 58px;
+  width: auto;
+  transition: transform 0.4s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .logo img {
+    height: 48px;
+  }
+}
+.footer {
+  background: linear-gradient(135deg, #0b3c5d, #0e5a8a);
+  color: #fff;
+  padding: 70px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.footer-logo {
+  height: 70px;
+  margin-bottom: 20px;
+}
+
+.footer-col h4 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.footer-col p {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+  opacity: 1;
+  padding-right: 6px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;   /* توسيط أفقي */
+  align-items: center;       /* توسيط رأسي */
+  margin-top: 10px;
+}
+
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  transition: 0.4s ease;
+}
+
+.social-icons a:hover {
+  background: #fff;
+  color: var(--primary);
+  transform: translateY(-6px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.burger span {
+  width: 26px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+@media (max-width: 768px) {
+
+  .burger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    transform: translateX(100%);
+    transition: 0.4s ease;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links a {
+    font-size: 22px;
+  }
+}
+@media (max-width: 768px) {
+
+  body {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 26px;
+    text-align: center;
+  }
+
+  .lead {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    line-height: 1.4;
+  }
+
+  .hero {
+    height: 75vh;
+    text-align: center;
+  }
+}
+@media (max-width: 768px) {
+
+  .doctor-card img {
+    height: 220px;
+  }
+
+  .gallery-item img {
+    height: 200px;
+  }
+
+  .timeline-item {
+    border-right: none;
+    border-top: 4px solid var(--primary);
+  }
+}
+/* ---------- FAQ ---------- */
+.faq {
+  max-width: 900px;
+  margin: auto;
+}
+
+.faq-item {
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 26px;
+  font-size: 18px;
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.faq-question .icon {
+  font-size: 22px;
+  transition: 0.3s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 26px;
+  color: #444;
+  line-height: 1.8;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding: 18px 26px 26px;
+}
+
+.faq-item.active .faq-question .icon {
+  transform: rotate(45deg);
+}
+@media (max-width: 768px) {
+  .footer-col {
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
